@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang='vi'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex,nofollow'>
+<title>Quản trị — Nho giống Ninh Thuận</title>
+<meta name="robots" content="noindex, nofollow">
+<script src='site-config.js'></script>
+<script src='guide-seed.js'></script>
+<script src='guide-more.js'></script>
+<style>
+:root{--g:#2e7252;--g2:#225a41;--gl:#eaf3ec;--d:#17372c;--ink:#1d2b25;--mut:#66756c;--line:#dfe7e0;--bg:#f2f5f2;--red:#b03a3a;--leaf:#91b76c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.side{background:var(--d);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side h1{font-size:15px;margin:0 8px 4px;letter-spacing:.02em}
+.side small{display:block;margin:0 8px 18px;color:#a9c4b4;font-size:12px}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:#dbe8df;text-align:left;padding:11px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.side button:hover{background:rgba(255,255,255,.07)}
+.side button.on{background:var(--g);color:#fff}
+.cnt{font-size:12px;background:rgba(255,255,255,.14);border-radius:20px;padding:1px 8px}
+.side a{margin-top:auto;color:#ffd9a8;text-decoration:none;font-weight:700;padding:10px 12px;font-size:13px}
+main{padding:26px 30px 110px;max-width:980px;width:100%}
+.panel{display:none}.panel.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+.ph h2{margin:0;font-size:22px;font-weight:700}
+.ph p{margin:4px 0 0;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:15px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field>label{font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:10px 12px;border:1px solid #cdd8cf;border-radius:8px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(46,114,82,.14)}
+textarea{min-height:76px;resize:vertical}
+.chk{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.chk label{display:flex;gap:7px;align-items:center;font-weight:600;cursor:pointer}
+.imgslot{display:flex;gap:12px;align-items:center}
+.thumb{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--gl);flex:0 0 auto}
+.imgmeta{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:var(--g);color:#fff;padding:10px 16px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--g2)}
+.btn.ghost{background:#fff;color:var(--g);border-color:#bcd3c3}
+.btn.ghost:hover{background:var(--gl)}
+.btn.red{background:var(--red)}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn.big{padding:12px 22px}
+.prow{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.prow.open{border-color:var(--g);box-shadow:0 0 0 3px rgba(46,114,82,.12)}
+.phead{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 14px;cursor:pointer}
+.phead:hover{background:#fafcfa}
+.pthumb{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--gl);border:1px solid var(--line)}
+.pmeta b{display:block;font-size:14px}
+.pmeta small{color:var(--mut)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;background:var(--gl);color:var(--g)}
+.pbody{display:none;border-top:1px solid var(--line);padding:18px;background:#fbfdfb}
+.prow.open .pbody{display:block}
+.pact{display:flex;gap:6px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);gap:8px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.gtile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#fff}
+.gtile.main{border-color:var(--g)}
+.gtile img{width:100%;height:100%;object-fit:cover;display:block}
+.gbadge{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);padding:2px 7px;border-radius:6px}
+.gtile.main .gbadge{background:var(--g);color:#fff}
+.gtools{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.gtools button{width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:12px}
+.gtools button:hover{background:var(--red)}
+.gadd{aspect-ratio:1;border:2px dashed #aac4b2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--g);font-weight:700;cursor:pointer;background:#fff;font-size:12px}
+.gadd span{font-size:26px;line-height:1}
+.gadd:hover{background:var(--gl)}
+.urlrow{display:flex;gap:8px;margin-top:10px}
+.urlrow input{flex:1}
+.hint{font-size:12px;color:var(--mut);margin-bottom:8px}
+.empty{border:1px dashed #b9cbbd;border-radius:12px;padding:30px;text-align:center;color:var(--mut);background:#fff}
+.colors{display:flex;gap:18px;flex-wrap:wrap}
+.swatch{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.swatch input{width:84px;height:48px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.tgroup{margin-bottom:6px}
+.tgroup h4{margin:18px 0 4px;font-size:14px;color:var(--g);text-transform:uppercase;letter-spacing:.02em}
+.trow{border-bottom:1px solid var(--line);padding:12px 0}
+.trow:last-child{border-bottom:0}
+.trow textarea{margin-bottom:8px}
+.tlabel{font-weight:700;margin-bottom:6px}
+.sctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.sctrl select{padding:7px 10px;border:1px solid #cdd8cf;border-radius:8px;background:#fff;font:inherit;min-width:160px}
+.sctrl input[type=number]{width:92px;padding:7px 10px;border:1px solid #cdd8cf;border-radius:8px;font:inherit}
+.sctrl input[type=color]{width:42px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.tg{display:inline-flex;align-items:center;gap:4px;border:1px solid #cdd8cf;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;font-size:13px}
+.tg input{margin:0}
+.spreview{padding:6px 0;color:var(--ink);line-height:1.4;word-break:break-word}
+.tdef{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.4}
+.rte{margin-bottom:6px}
+.rte-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;background:var(--gl);border-radius:8px}
+.rte-bar button{border:1px solid #bcd3c3;background:#fff;color:var(--ink);border-radius:6px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer;min-width:30px}
+.rte-bar button:hover{border-color:var(--g);color:var(--g)}
+.rte-bar select{padding:5px 8px;border:1px solid #bcd3c3;border-radius:6px;background:#fff;font:inherit;font-size:13px}
+.rte-bar input[type=color]{width:34px;height:30px;border:1px solid #bcd3c3;border-radius:6px;padding:1px;background:#fff;cursor:pointer}
+.rte-edit{min-height:240px;border:1px solid #cdd8cf;border-radius:8px;padding:14px 16px;background:#fff;line-height:1.7;overflow:auto;font-size:15px}
+.rte-edit:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(46,114,82,.14)}
+.rte-edit img{max-width:100%;height:auto;border-radius:6px}
+.rte-edit iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
+.rte-edit blockquote{border-left:4px solid var(--leaf);margin:10px 0;padding:6px 12px;background:#f3f7f0;color:var(--mut)}
+.rte-edit h2{font-size:24px;margin:12px 0 6px}
+.rte-edit h3{font-size:19px;margin:10px 0 6px}
+.rte-hint{font-size:12px;color:var(--mut);margin-top:6px}
+.warnsz{color:var(--red);font-weight:700}
+.bar{position:fixed;left:220px;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:10}
+.bar small{color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--d);color:#fff;padding:12px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.side h1,.side small{width:100%}.side button{width:auto}.side a{margin-top:0}main{padding:18px 16px 110px}.bar{left:0;padding:12px 16px}.grid2{grid-template-columns:1fr}}
+</style>
+<style>
+.pv{display:none;position:fixed;top:0;right:0;bottom:70px;width:50vw;background:#fff;border-left:1px solid #d9dfd6;z-index:20;flex-direction:column}
+body.pv-on .pv{display:flex}
+.pv iframe{flex:1;width:100%;border:0;background:#f7f5ee}
+.pvh{padding:9px 12px;font-weight:700;font-size:13px;border-bottom:1px solid #e3e8e0;color:#2e7252}
+.pvh small{font-weight:400;color:#66776d;margin-left:6px}
+body.pv-on .app{margin-right:50vw}
+@media(max-width:900px){.pv{display:none!important}body.pv-on .app{margin-right:0}}
+</style>
+</head>
+<body>
+<!-- MÀN HÌNH MÃ PIN -->
+<div id='pinGate' style='position:fixed;inset:0;background:#102d27;display:flex;align-items:center;justify-content:center;z-index:9999'>
+<div style='background:#fff;border-radius:14px;padding:34px 30px;width:min(360px,92vw);text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.35)'>
+<div style='font-size:40px'>🔐</div>
+<h2 style='margin:10px 0 4px;font-size:19px;color:#17372c'>Trang quản trị</h2>
+<p style='margin:0 0 16px;color:#66756c;font-size:13px'>Nhập mã PIN để tiếp tục</p>
+<input id='pinInput' type='password' inputmode='numeric' maxlength='12' placeholder='Mã PIN' style='width:100%;padding:13px;border:1.5px solid #cdd8cf;border-radius:9px;font:inherit;font-size:17px;text-align:center;letter-spacing:.3em;box-sizing:border-box' autofocus>
+<p id='pinErr' style='color:#b03a3a;font-weight:700;font-size:13px;min-height:18px;margin:10px 0 0'></p>
+<button id='pinGo' class='btn' style='width:100%;margin-top:8px;padding:12px'>MỞ TRANG QUẢN TRỊ</button>
+</div>
+</div>
+<script>
+/* ===== MÃ PIN QUẢN TRỊ =====
+   Mặc định: 035944. Đổi mã ngay trong trang quản trị (mục Xuất bản & sao lưu → Đổi mã PIN).
+   Hash mặc định cố định trong file; nếu đã đổi PIN, hash mới lưu trong localStorage trình duyệt này. */
+var PIN_HASH_DEFAULT='2073005598'; /* hash của '035944' */
+var PIN_HASH_LOCAL=null;
+try{PIN_HASH_LOCAL=localStorage.getItem('nv_pin_hash')}catch(e){}
+var PIN_HASH=Number(PIN_HASH_LOCAL)||Number(PIN_HASH_DEFAULT);
+function pinHash(s){var h=5381;s=String(s).trim();for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h}
+function pinSave(newHash){newHash=Number(newHash);try{localStorage.setItem('nv_pin_hash',String(newHash))}catch(e){}PIN_HASH=newHash;PIN_HASH_LOCAL=newHash}
+try{
+ var saved=sessionStorage.getItem('nv_pin_ok');
+ if(saved===String(PIN_HASH)){document.getElementById('pinGate').remove();document.getElementById('appRoot').style.visibility=''}
+}catch(e){}
+function pinTry(){
+ var v=document.getElementById('pinInput').value;
+ if(pinHash(v)===PIN_HASH){sessionStorage.setItem('nv_pin_ok',String(PIN_HASH));document.getElementById('pinGate').remove();document.getElementById('appRoot').style.visibility=''}
+ else{document.getElementById('pinErr').textContent='Mã PIN không đúng. Thử lại.';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus()}
+}
+document.getElementById('pinGo').onclick=pinTry;
+document.getElementById('pinInput').addEventListener('keydown',function(e){if(e.key==='Enter')pinTry()});
+/* ===== ĐỔI MÃ PIN (gọi từ panel backup) ===== */
+function pinChangeUI(){
+ var old=document.getElementById('pinOld'),n1=document.getElementById('pinNew1'),n2=document.getElementById('pinNew2'),msg=document.getElementById('pinMsg');
+ if(!old||!n1||!n2||!msg)return;
+ msg.style.color='#b03a3a';
+ var o=old.value.trim(),a=n1.value.trim(),b=n2.value.trim();
+ if(pinHash(o)!==PIN_HASH){msg.textContent='Mã PIN hiện tại không đúng.';return}
+ if(a.length<4){msg.textContent='Mã mới phải có ít nhất 4 ký tự.';return}
+ if(a!==b){msg.textContent='Mã nhập lại không khớp.';return}
+ pinSave(pinHash(a));
+ sessionStorage.setItem('nv_pin_ok',String(PIN_HASH));
+ old.value=n1.value=n2.value='';
+ msg.style.color='#2e7252';
+ msg.textContent='✓ Đã đổi mã PIN thành công. Mã mới sẽ được dùng từ lần đăng nhập sau.';
+}
+</script>
+<div class='app' style='visibility:hidden' id='appRoot'>
+<aside class='side'>
+<h1>⚙ QUẢN TRỊ WEBSITE</h1>
+<small>Thay đổi lưu trên trình duyệt này</small>
+<button data-t='general' class='on'>Thông tin chung</button>
+<button data-t='colors'>Màu sắc</button>
+<button data-t='products'>Sản phẩm <span class='cnt' id='cntProd'>0</span></button>
+<button data-t='posts'>Bài viết <span class='cnt' id='cntPost'>0</span></button><button data-t='reviews'>Đánh giá SP</button><button data-t='media'>Ảnh & video thực tế</button><button data-t='texts'>Nội dung chữ</button><button data-t='live'>Sửa trực tiếp trên web</button>
+<button data-t='backup'>Sao lưu &amp; xuất bản</button>
+<a href='index.html' target='_blank'>Xem trang chủ ↗</a>
+</aside>
+<main>
+<section class='panel on' id='p-general'>
+<div class='ph'><div><h2>Thông tin chung</h2><p>Logo, tên nhà vườn, tiêu đề trang, banner, khung ảnh giới thiệu và watermark.</p></div></div>
+<div class='card'><h3>Watermark chống sao chép</h3><p class='sub'>Khi bật, mọi hình ảnh trên website sẽ có logo và số điện thoại mờ phía trên, và chuột phải hoặc kéo ảnh sẽ không tải được hình.</p><label class='chk'><input type='checkbox' data-k='wmOn'> Bật watermark trên hình ảnh</label><div class='field'><label>Số điện thoại hiển thị trên watermark</label><input type='text' data-k='wmPhone' placeholder='VD: 09xx xxx xxx'></div></div>
+<div class='card'><h3>Nhà vườn</h3><p class='sub'>Tên nhà vườn hiện ở đầu trang và chân trang, cạnh logo.</p><div class='grid2'><div class='field'><label>Tiêu đề trang (tab trình duyệt)</label><input type='text' data-k='title'></div><div class='field'><label>Tên nhà vườn</label><input type='text' data-k='brand'></div></div><div class='field'><label>Logo</label><div data-img='logo'></div></div></div>
+<div class='card'><h3>Banner trang chủ</h3><p class='sub'>Banner máy tính là ảnh ngang. Banner điện thoại là ảnh dọc, hiện trên màn hình nhỏ.</p><div class='field'><label>Banner máy tính</label><div data-img='banner'></div></div><div class='field'><label>Banner điện thoại</label><div data-img='bannerMobile'></div></div><div class='chk'><label><input type='checkbox' data-k='bannerHidden'> Ẩn banner</label></div></div><div id='heroMedia'></div>
+<details class='card' style='padding-bottom:14px'><summary style='cursor:pointer;font-size:16px;font-weight:800;color:var(--green)'>Chữ trên trang chủ (bấm để mở hoặc đóng)</summary><p class='sub'>Sửa trực tiếp từng đoạn. Dùng dấu * hai bên để in nghiêng màu xanh (ví dụ *THẬT DỄ DÀNG*). Xuống dòng bằng Enter. Mỗi đoạn có thể chỉnh font, cỡ, màu, đậm, nghiêng, viết hoa ngay bên dưới.</p><div id='textList'></div></details>
+<div class='card'><h3>Liên hệ &amp; video</h3><div class='field'><label>Địa chỉ cơ sở</label><textarea data-k='address'></textarea></div><div class='grid2'><div class='field'><label>Số điện thoại / Hotline</label><input type='text' data-k='phone' placeholder='0359019441'></div><div class='field'><label>Link Zalo</label><input type='text' data-k='zalo' placeholder='https://zalo.me/0359019441'></div></div><div class='field'><label>Link Facebook / Messenger</label><input type='text' data-k='facebook' placeholder='https://m.me/tenfanpage'></div><div class='field'><label>Link video YouTube (hiện ở mục Hình ảnh và video)</label><input type='text' data-k='youtube' placeholder='https://www.youtube.com/watch?v=...'></div></div>
+<div class='card'><h3>Tên miền website</h3><p class='sub'>Dán tên miền thật của bạn (không có https://, không có dấu / cuối). Website sẽ dùng tên miền này cho các thẻ SEO (canonical, Open Graph, sitemap). Sau khi Lưu, hãy tải site-config.js và upload lên hosting cùng index.html.</p><div class='field'><label>Tên miền</label><input type='text' data-k='domain' placeholder='VD: nhogiongninhthuan.tech'></div><div class='field'><label>Link đầy đủ hiện tại (chỉ xem)</label><input type='text' id='domainShow' readonly placeholder='https://nhogiongninhthuan.tech' style='background:#f2f5f2'></div></div>
+<div class='card'><h3>Facebook Pixel &amp; Conversion API</h3><p class='sub'>Dán ID Pixel từ Meta Business (Events Manager → Pixel, dãy số 15-16 chữ số). Lưu rồi tải site-config.js và upload lên hosting để kích hoạt. Endpoint CAPI là URL webhook trung gian (tuỳ chọn, nâng cao).</p><div class='field'><label>ID Facebook Pixel</label><input type='text' data-k='fbPixel' placeholder='VD: 1234567890123456'></div><div class='field'><label>Endpoint Conversion API (tuỳ chọn)</label><input type='text' data-k='fbCapi' placeholder='https://hook.eu2.make.com/... để trống nếu chưa có'></div></div>
+<div class='card'><h3>Nhận đơn hàng tự động</h3><p class='sub'>Khi khách đặt hàng, đơn sẽ được gửi về Google Sheet (xem trên điện thoại/máy tính) và mở Zalo với tin nhắn sẵn để khách xác nhận. Cần dán URL Web App từ Google Apps Script — xem hướng dẫn kèm trong mục Xuất bản &amp; sao lưu.</p><div class='field'><label>URL Google Sheet Webhook (Apps Script)</label><input type='text' data-k='gsWeb' placeholder='https://script.google.com/macros/s/.../exec — để trống nếu chưa cài'></div><div class='field'><label>Số Zalo nhận đơn (để trống sẽ dùng số hotline)</label><input type='text' data-k='orderZalo' placeholder='VD: 0359019441'></div></div>
+<div class='card'><h3>Chữ đầu trang &amp; chân trang</h3><p class='sub'>Dòng chữ nhỏ trên cùng (nền xanh đậm) và dòng chữ ở chân trang.</p><div class='grid2'><div class='field'><label>Dòng trên cùng bên trái</label><input type='text' data-k='topLeft' placeholder='Nhà vườn chuyên cây giống nho tại Ninh Thuận'></div><div class='field'><label>Dòng trên cùng bên phải</label><input type='text' data-k='topRight' placeholder='Thanh toán khi nhận cây · Không chuyển khoản trước'></div></div><div class='field'><label>Tiêu đề chân trang</label><input type='text' data-k='footTitle' placeholder='THÔNG TIN LIÊN HỆ'></div><div class='field'><label>Slogan chân trang</label><input type='text' data-k='footSlogan' placeholder='Nho giống Ninh Thuận · Cây khỏe · Vườn bền · Tư vấn thật'></div><div class='field'><label>Dòng ghi chú nhỏ chân trang (để trống sẽ ẩn)</label><input type='text' data-k='footNote' placeholder='Để trống để ẩn dòng này'></div></div>
+<div class='card'><h3>Chữ trên nút &amp; gợi ý trong ô nhập</h3><p class='sub'>Đổi chữ hiển thị trên các nút và placeholder (chữ mờ gợi ý khách nhập) trên toàn trang.</p><div class='grid2'><div class='field'><label>Nút thêm vào giỏ</label><input type='text' data-k='btnAdd' placeholder='THÊM VÀO GIỎ'></div><div class='field'><label>Nút xem thông tin</label><input type='text' data-k='btnInfo' placeholder='XEM THÔNG TIN'></div><div class='field'><label>Nút đặt hàng ngay (thanh dưới mobile)</label><input type='text' data-k='btnOrder' placeholder='ĐẶT HÀNG NGAY'></div><div class='field'><label>Nút gửi đơn hàng</label><input type='text' data-k='btnSend' placeholder='GỬI THÔNG TIN ĐẶT HÀNG'></div><div class='field'><label>Gợi ý ô Họ tên</label><input type='text' data-k='phName' placeholder='Nguyễn Văn A'></div><div class='field'><label>Gợi ý ô Số điện thoại</label><input type='text' data-k='phPhone' placeholder='09xxxxxxxx'></div><div class='field'><label>Gợi ý ô Địa chỉ</label><input type='text' data-k='phAddr' placeholder='Số nhà, đường, tỉnh/thành'></div><div class='field'><label>Gợi ý ô tìm kiếm</label><input type='text' data-k='searchPh' placeholder='Nhập yêu cầu của bạn'></div></div></div>
+<div class='card'><h3>Khuyến mãi &amp; phí vận chuyển</h3><p class='sub'>Quy tắc tặng cây và phí ship áp dụng trong giỏ hàng. Số cây 5 và 6 cố định theo quy tắc hiện tại.</p><div class='grid2'><div class='field'><label>Phí ship 1–2 cây (đồng)</label><input type='number' data-k='ship2' placeholder='30000'></div><div class='field'><label>Phí ship 3 cây (đồng)</label><input type='number' data-k='ship3' placeholder='15000'></div><div class='field'><label>Miễn phí ship từ số cây trở lên</label><input type='number' data-k='freeMax' placeholder='4'></div><div class='field'><label>Gói số cây (giá đặc biệt)</label><input type='number' data-k='packQty' placeholder='10'></div><div class='field'><label>Giá gói đó (đồng)</label><input type='number' data-k='packTotal' placeholder='1100000'></div></div><div class='field'><label>Quà tặng khi mua 5 cây</label><input type='text' data-k='gift5' placeholder='Tặng 1 cây Táo Thái Da Xanh.'></div><div class='field'><label>Quà tặng khi mua 6 cây</label><input type='text' data-k='gift6' placeholder='Tặng 1 cây nho tùy chọn.'></div><div class='field'><label>Quà tặng gói 10 cây</label><input type='text' data-k='gift10' placeholder='Gói 10 cây: tặng 2 cây nho tùy chọn. Tổng nhận 12 cây.'></div><div class='field'><label>Khung ưu đãi trong trang sản phẩm (Enter để xuống dòng)</label><textarea data-k='promoBox' rows='4' placeholder='Mua 5 cây tặng 1 Táo Thái Da Xanh; từ 6 cây tặng 1 cây nho tùy chọn.&#10;Phí ship: 1–2 cây 30.000đ · 3 cây 15.000đ · từ 4 cây miễn phí.&#10;Thanh toán khi nhận cây, không chuyển khoản trước.'></textarea></div></div>
+<div class='card'><h3>Chữ trang giỏ hàng &amp; đặt hàng</h3><p class='sub'>Các dòng chữ hiện trong quá trình khách đặt hàng.</p><div class='grid2'><div class='field'><label>Giỏ hàng — dòng nhỏ trên</label><input type='text' data-k='cartKicker' placeholder='KIỂM TRA ĐƠN'></div><div class='field'><label>Giỏ hàng — tiêu đề</label><input type='text' data-k='cartTitle' placeholder='GIỎ HÀNG CỦA BẠN'></div><div class='field'><label>Giỏ hàng — mô tả</label><input type='text' data-k='cartDesc' placeholder='Điều chỉnh số lượng, quà tặng...'></div><div class='field'><label>Đặt hàng — dòng nhỏ trên</label><input type='text' data-k='coKicker' placeholder='THANH TOÁN KHI NHẬN CÂY'></div><div class='field'><label>Đặt hàng — tiêu đề</label><input type='text' data-k='coTitle' placeholder='THÔNG TIN ĐẶT HÀNG COD'></div><div class='field'><label>Đặt hàng — ghi chú dưới tiêu đề</label><input type='text' data-k='coNote' placeholder='Chỉ thanh toán khi nhận được cây...'></div><div class='field'><label>Trang thành công — nhãn mã đơn</label><input type='text' data-k='orderIdLabel' placeholder='MÃ ĐƠN'></div><div class='field'><label>Trang thành công — tiêu đề</label><input type='text' data-k='successTitle' placeholder='ĐẶT HÀNG THÀNH CÔNG!'></div></div><div class='field'><label>Trang thành công — cảnh báo (Enter để xuống dòng)</label><textarea data-k='successWarn' rows='2' placeholder='KHÔNG CHUYỂN KHOẢN TRƯỚC CHO SHIPPER!&#10;QUÝ KHÁCH CHỈ THANH TOÁN KHI ĐÃ NHẬN ĐƯỢC CÂY GIỐNG.'></textarea></div></div>
+</section>
+<section class='panel' id='p-colors'>
+<div class='ph'><div><h2>Màu sắc</h2><p>Màu xanh dùng cho nút, tiêu đề và giá sản phẩm.</p></div></div>
+<div class='card'><div class='colors'><div class='swatch'>Màu nút &amp; giá<input type='color' data-k='primary'></div><div class='swatch'>Màu xanh chính<input type='color' data-k='green'></div><div class='swatch'>Màu nền đậm (đầu &amp; chân trang)<input type='color' data-k='deep'></div></div><div class='field' style='margin-top:16px'><label style='display:flex;gap:10px;align-items:center;font-weight:700'><input type='checkbox' data-k='pdpMall' style='width:20px;height:20px'> Giao diện trang "Các giống nho" kiểu sàn TMĐT (thẻ trắng gọn, giá đỏ cam như Shopee/Lazada)</label><p class='sub' style='margin:6px 0 0'>Bỏ chọn để quay về giao diện gốc màu xanh. Bấm Lưu rồi mở lại trang sản phẩm để thấy thay đổi.</p></div><p style='margin-top:16px'><button class='btn ghost' id='resetColors'>Khôi phục màu xanh gốc</button></p></div>
+</section>
+<section class='panel' id='p-products'>
+<div class='ph'><div><h2>Sản phẩm</h2><p>Bấm vào một sản phẩm để sửa. Ảnh đầu tiên là ảnh chính, mỗi sản phẩm có thể có tối đa 8 ảnh.</p></div><button class='btn' id='addProd'>+ Thêm sản phẩm</button></div>
+<div class='card' id='prodStyle'></div>
+<div id='prodList'></div>
+</section>
+<section class='panel' id='p-posts'>
+<div class='ph'><div><h2>Bài viết</h2><p>Mục bài viết trên trang chủ tự ẩn khi chưa có bài.</p></div><button class='btn' id='addPost'>+ Thêm bài viết</button> <button class='btn ghost' id='seedGuide'>Nạp bài hướng dẫn có sẵn</button></div>
+<div class='card' id='postStyle'></div>
+<div id='postList'></div>
+</section>
+<section class='panel' id='p-media'><div class='ph'><div><h2>Ảnh & video thực tế</h2><p>Hai khu vực: ảnh nhà vườn ở trang chủ và ảnh ở mục Hình ảnh & video. Mỗi khu có thể có nhiều ảnh, tự chuyển ảnh hoặc vuốt tay để xem ảnh khác.</p></div></div><div id='mediaList'></div></section>
+<section class='panel' id='p-reviews'><div class='ph'><div><h2>Đánh giá & chi tiết sản phẩm</h2><p>Đánh giá hiển thị ở trang chi tiết từng sản phẩm. Hãy viết giống lời khách thật: kể cụ thể (đóng gói, cây khỏe, giao nhanh...), tránh trùng nhau. Điểm số hiển thị = trung bình các đánh giá.</p></div></div><div id='revList'></div></section>
+<section class='panel' id='p-backup'>
+<div class='ph'><div><h2>Sao lưu &amp; xuất bản</h2><p>Đưa thay đổi ra cho mọi khách truy cập.</p></div></div>
+<div class='card'><h3>Xuất bản cho mọi khách</h3><p class='sub'>Tải file site-config.js, chép đè vào thư mục website (cùng chỗ với index.html), rồi upload lại lên hosting. Dung lượng file càng nhỏ thì trang càng nhanh; hãy dùng đường dẫn ảnh (img/...) thay cho ảnh tải lên khi có thể.</p><button class='btn' id='exportJs'>⬇ Tải file site-config.js</button></div>
+<div class='card'><h3>Sao lưu dữ liệu</h3><p class='sub'>Lưu toàn bộ nội dung thành file .json để khôi phục sau hoặc chuyển sang máy khác.</p><div class='urlrow' style='margin-top:0'><button class='btn ghost' id='exportJson'>⬇ Tải bản sao lưu (.json)</button><label class='btn ghost'>⬆ Nhập bản sao lưu<input type='file' id='importJson' accept='.json' hidden></label></div></div>
+<div class='card'><h3>Khôi phục</h3><p class='sub'>Xóa mọi thay đổi trên trình duyệt này và quay về nội dung gốc của trang chủ.</p><button class='btn red' id='resetAll'>Xóa mọi thay đổi</button></div>
+<details class='card' style='padding-bottom:14px'><summary style='cursor:pointer;font-size:16px;font-weight:800;color:var(--green)'>Hướng dẫn nhận đơn về Google Sheet (bấm để mở)</summary><p class='sub'>Làm một lần, khoảng 5 phút, hoàn toàn miễn phí:</p><div style='font-size:14px;line-height:1.8'>
+<b>Bước 1.</b> Mở Google Drive (drive.google.com) bằng tài khoản Google của bạn → New → Google Sheets → tạo bảng trống, đặt tên ví dụ "Đơn hàng nho giống".<br>
+<b>Bước 2.</b> Trong bảng, vào menu Extensions (Tiện ích mở rộng) → Apps Script.<br>
+<b>Bước 3.</b> Xóa hết nội dung trong file Code.gs, dán đoạn mã bên dưới vào, rồi nhấn biểu tượng Save (💾).<br>
+<b>Bước 4.</b> Nhấn Deploy (Triển khai) → New deployment → chọn loại Web app. Cấu hình: Execute as = <b>Me</b>, Who has access = <b>Anyone</b>. Nhấn Deploy.<br>
+<b>Bước 5.</b> Copy URL dạng <i>https://script.google.com/macros/s/.../exec</i> → dán vào ô "URL Google Sheet Webhook" ở mục Thông tin chung → Lưu → tải site-config.js → upload lên hosting.<br><br>
+<b>Mã dán vào Apps Script:</b>
+<textarea readonly rows='10' style='width:100%;font-family:monospace;font-size:12px;padding:10px;border:1px solid #cdd8cf;border-radius:8px;margin-top:8px'>function doPost(e){
+  var d=JSON.parse(e.postData.contents);
+  var sh=SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if(sh.getLastRow()===0){sh.appendRow(['Thời gian','Mã đơn','Họ tên','SĐT','Địa chỉ','Ghi chú','Sản phẩm','Số lượng','Phí ship','Tổng tiền','Trang'])}
+  sh.appendRow([d.time,d.ma,d.ten,d.sdt,d.diachi,d.ghichu,d.sanpham,d.soluong,d.phi,d.tong,d.page]);
+  return ContentService.createTextOutput('ok');
+}</textarea>
+<p style='color:#66756c;font-size:13px'>Mỗi đơn mới sẽ tự thêm một dòng trong Sheet. Mở bảng trên điện thoại để xem đơn anytime. Có thể thêm cột "Đã gọi"/"Trạng thái" để tự theo dõi.</p>
+</div></details>
+<div class='card'><h3>Đổi mã PIN quản trị</h3><p class='sub'>Mã PIN dùng để mở trang quản trị. Lưu trên trình duyệt này — nếu đổi máy mới, hãy dùng lại mã cũ hoặc nhờ hỗ trợ đặt lại.</p><div class='field'><label>Mã PIN hiện tại</label><input type='password' id='pinOld' inputmode='numeric' maxlength='12' autocomplete='off' style='letter-spacing:.2em'></div><div class='grid2'><div class='field'><label>Mã PIN mới (ít nhất 4 ký tự)</label><input type='password' id='pinNew1' inputmode='numeric' maxlength='12' autocomplete='off' style='letter-spacing:.2em'></div><div class='field'><label>Nhập lại mã mới</label><input type='password' id='pinNew2' inputmode='numeric' maxlength='12' autocomplete='off' style='letter-spacing:.2em'></div></div><p id='pinMsg' style='font-weight:700;font-size:13px;min-height:18px;margin:0 0 10px'></p><button class='btn' id='pinChangeBtn'>🔑 Đổi mã PIN</button></div>
+</section>
+</main>
+</div>
+<div class='bar'><small id='dirty'>Chưa có thay đổi</small><button class='btn ghost' id='pvBtn' style='margin-right:8px'>👁 Xem trước</button><button class='btn big' id='save'>💾 Lưu thay đổi</button></div>
+<div id='toast'></div>
+<div class='pv' id='pvBox'><div class='pvh'>👁 Xem trước trang chủ<small>cập nhật khi bạn sửa, tự cuộn tới mục đang chỉnh</small></div><iframe id='pvFrame' src='index.html'></iframe></div>
+<iframe id='loader' style='display:none'></iframe>
+<script>
+const CFG_KEY='nhogiong_site_config_v2',DEF_KEY='nhogiong_site_defaults_v2',MAX_IMG=8;
+const DEF_COLORS={primary:'#2e7252',green:'#2e7252',deep:'#102d27'};
+const FONTS={'':'Mặc định (theme)','Segoe UI':`'Segoe UI',Arial,sans-serif`,'Arial':'Arial,Helvetica,sans-serif','Georgia':'Georgia,serif','Times New Roman':`'Times New Roman',Times,serif`,'Verdana':'Verdana,Geneva,sans-serif','Tahoma':'Tahoma,Geneva,sans-serif','Trebuchet MS':`'Trebuchet MS',sans-serif`,'Palatino Linotype':`'Palatino Linotype','Book Antiqua',Palatino,serif`};
+const GROUP_NAMES={hero:'Đầu trang chủ','home-featured':'Giống nổi bật','home-posts':'Bài viết mới','home-how':'Cách đặt cây','home-media':'Hình ảnh và video'};
+const SAMPLE={productName:'Nho Ngón Tay 152',price:'115.000đ',postTitle:'Kinh nghiệm trồng nho'};
+let cfg=null,defs=null,dirty=false,openProd=null,openPost=null,sizeT=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(+n||0).toLocaleString('vi-VN')+'đ';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function showSize(){const kb=Math.round(JSON.stringify(cfg).length/1024);const txt=kb>1024?(kb/1024).toFixed(2)+' MB':kb+' KB';$('#dirty').innerHTML=(dirty?'Có thay đổi chưa lưu':'Đã lưu')+' · Dung lượng: '+txt+(kb>1500?' <span class=warnsz>— khá nặng: nên dùng đường dẫn ảnh (img/...) thay vì tải ảnh lên</span>':'')}
+function touch(){dirty=true;clearTimeout(sizeT);sizeT=setTimeout(showSize,300);pvSend()}
+let pvT=null;
+const PANEL_PV={general:'home',colors:'hero',products:'products',posts:'home-posts',media:'home-media',texts:'home',live:'home',backup:'home'};
+function pvDraft(){const c=clone(cfg);c.products.forEach(p=>{p.image=(p.images||[])[0]||p.image||''});return c}
+function pvSend(){clearTimeout(pvT);pvT=setTimeout(()=>{const f=$('#pvFrame');if(f&&f.contentWindow&&cfg)f.contentWindow.postMessage({type:'nhogiong-preview',cfg:pvDraft()},'*')},250)}
+function pvFocus(id){const f=$('#pvFrame');if(id&&f&&f.contentWindow)f.contentWindow.postMessage({type:'nhogiong-focus',id:id},'*')}
+$('#pvFrame').onload=()=>pvSend();
+$$('.side button[data-t]').forEach(b=>b.addEventListener('click',()=>pvFocus(PANEL_PV[b.dataset.t])));
+document.addEventListener('focusin',e=>{const t=e.target;if(!t||!t.closest)return;const tx=t.closest('[data-tx]');if(tx){pvFocus(tx.dataset.tx.split('#')[0]);return}const k=t.dataset&&t.dataset.k;if(k==='youtube'){pvFocus('home-media');return}if(['address','phone','zalo','facebook'].includes(k)){pvFocus('contact');return}const p=t.closest('.panel');if(p)pvFocus(PANEL_PV[p.id.replace('p-','')])});
+$('#pvBtn').onclick=()=>document.body.classList.toggle('pv-on');
+if(innerWidth>900)document.body.classList.add('pv-on');
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function counts(){$('#cntProd').textContent=cfg.products.length;$('#cntPost').textContent=cfg.posts.length}
+function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const webp=c.toDataURL('image/webp',.8);cb(webp.startsWith('data:image/webp')?webp:c.toDataURL('image/jpeg',.8))};i.src=r.result};r.readAsDataURL(file)}
+function styleCss(o){const d=[];if(o.font&&FONTS[o.font])d.push('font-family:'+FONTS[o.font]);if(+o.size)d.push('font-size:'+Math.min(96,Math.max(10,+o.size))+'px');if(/^#[0-9a-f]{6}$/i.test(o.color||''))d.push('color:'+o.color);if(o.bold)d.push('font-weight:700');if(o.italic)d.push('font-style:italic');if(o.upper)d.push('text-transform:uppercase');return d.join(';')}
+function toEditorHTML(s){s=String(s||'');return /<[a-z][\s\S]*>/i.test(s)?s:esc(s).replace(/\n/g,'<br>')}
+
+function init(){const f=$('#loader');f.onload=()=>setTimeout(()=>{defs=read(DEF_KEY)||{site:{},products:[],posts:[],texts:{}};if(!read(DEF_KEY))toast('Chưa đọc được nội dung gốc. Hãy mở index.html một lần rồi tải lại trang quản trị.');start()},500);f.src='index.html?v='+Date.now()}
+function textSection(){textSectionOld();const L=$('#textList');if(!L)return;const rows=[...L.querySelectorAll('[data-tx]')].filter(t=>/^(consult|livechat)#/.test(t.dataset.tx)).map(t=>t.closest('.trow')).filter(Boolean);const host=L.closest('details');if(!host)return;let card=document.querySelector('#consultTextList');if(!card){card=document.createElement('details');card.id='consultTextList';card.className='card';card.style.paddingBottom='14px';card.innerHTML="<summary style='cursor:pointer;font-size:16px;font-weight:800;color:var(--green)'>Nội dung Tư vấn chọn giống và Tư vấn trực tiếp (bấm để mở hoặc đóng)</summary><p class='sub'>Sửa chữ hiển thị trong khung Tư vấn chọn giống và khung Tư vấn trực tiếp.</p><div class='cbody'></div>";host.insertAdjacentElement('afterend',card)}const body=card.querySelector('.cbody');body.innerHTML='';rows.forEach(r=>body.appendChild(r));if(!rows.length)body.innerHTML="<div class='empty'>Chưa có nội dung tư vấn. Hãy mở index.html một lần rồi tải lại trang quản trị.</div>"}
+function mkPanel(id,title,desc){const main=document.querySelector('main');if(!main)return null;let s=document.getElementById(id);if(s)return s;s=document.createElement('section');s.className='panel';s.id=id;s.innerHTML="<div class='ph'><div><h2>"+title+"</h2><p>"+desc+"</p></div></div><div class='cbody'></div>";main.appendChild(s);return s}
+function mkSide(t,label,pv){const side=document.querySelector('.side');if(!side||side.querySelector("button[data-t='"+t+"']"))return;const b=document.createElement('button');b.dataset.t=t;b.textContent=label;b.onclick=()=>{$$('.side button[data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('main .panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));if(pv)pvFocus(pv)};side.appendChild(b)}
+function ensurePanels(){mkPanel('p-hero','Đầu trang trang chủ','Chữ và hình ở đầu trang chủ: tiêu đề lớn, mô tả, nút bấm.');mkPanel('p-homesec','Các khối trang chủ','Chữ của Giống nổi bật, Bài viết mới, Cách đặt cây và Hình ảnh.');mkPanel('p-consult','Tư vấn','Chữ của khung Tư vấn chọn giống (kể cả sau khi khách chọn vùng miền) và khung Tư vấn trực tiếp.');mkPanel('p-contact','Liên hệ &amp; video','Địa chỉ, số điện thoại, Zalo, Facebook và video.');mkPanel('p-live','Sửa trực tiếp trên web','Sắp có: bấm thẳng vào chữ trên website để sửa. Chức năng này chưa mở.');mkSide('hero','Đầu trang','hero');mkSide('homesec','Các khối trang chủ','home-featured');mkSide('consult','Tư vấn','consult');mkSide('contact','Liên hệ & video','contact')}
+function organizePanels(){document.querySelector("button[data-t='texts']")?.remove();document.getElementById('p-texts')?.remove();const hm=document.getElementById('heroMedia');const hb=document.querySelector('#p-hero .cbody');if(hm&&hb)hb.appendChild(hm);const gen=document.getElementById('p-general');const lh=gen&&[...gen.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h3');return h&&h.textContent.indexOf('Liên hệ')===0});const pc=document.querySelector('#p-contact .cbody');if(lh&&pc)pc.appendChild(lh);const td=document.querySelector('#textList')?.closest('details');if(td)td.remove();const side=document.querySelector('.side');if(side){const link=side.querySelector('a');['general','hero','homesec','products','posts','media','consult','contact','colors','live','backup'].forEach(t=>{const b=side.querySelector("button[data-t='"+t+"']");if(b&&link)side.insertBefore(b,link)})}}
+function groupDesign(){const main=document.querySelector('main');if(!main||document.getElementById('p-design'))return;const ids=[['p-general','Thông tin chung','Logo, tên nhà vườn, tiêu đề trang, banner, khung ảnh giới thiệu, watermark.'],['p-hero','Đầu trang trang chủ','Chữ và ảnh ở đầu trang chủ.'],['p-homesec','Các khối trang chủ','Chữ của Giống nổi bật, Bài viết mới, Cách đặt cây, Hình ảnh.'],['p-consult','Tư vấn','Khung Tư vấn chọn giống (kể cả sau khi khách chọn vùng miền) và Tư vấn trực tiếp.'],['p-contact','Liên hệ & video','Địa chỉ, số điện thoại, Zalo, Facebook, video.'],['p-media','Ảnh & video thực tế','Ảnh và video trong mục Hình ảnh.'],['p-colors','Màu sắc','Màu nút, màu xanh chính, màu nền đậm.']];const d=document.createElement('section');d.className='panel';d.id='p-design';d.innerHTML="<div class='ph'><div><h2>Biên tập giao diện</h2><p>Mỗi mục là một phần của website, sắp theo thứ tự từ đầu trang đến cuối. Bấm vào tên mục để mở hoặc đóng.</p></div></div><div class='dwrap'></div>";main.appendChild(d);const w=d.querySelector('.dwrap');ids.forEach(([id,t,desc],i)=>{const p=document.getElementById(id);if(!p)return;const det=document.createElement('details');det.className='card';det.style.padding='10px 16px';det.open=(i===0);det.innerHTML="<summary style='cursor:pointer;font-size:16px;font-weight:800;color:var(--green)'>"+t+"</summary><p class='sub'>"+desc+"</p>";[...p.children].forEach(c=>{if(!c.classList.contains('ph'))det.appendChild(c)});w.appendChild(det);p.remove()});['general','hero','homesec','consult','contact','media','colors'].forEach(t=>{const b=document.querySelector(".side button[data-t='"+t+"']");if(b)b.remove()});mkSide('design','Biên tập giao diện',null)}
+function finalLayout(){groupDesign();const side=document.querySelector('.side');if(!side)return;const link=side.querySelector('a');['posts','products','reviews','design','live','backup'].forEach(t=>{const b=side.querySelector("button[data-t='"+t+"']");if(b&&link)side.insertBefore(b,link)});const bk=side.querySelector("button[data-t='backup']");if(bk)bk.textContent='Xuất bản & sao lưu';document.querySelectorAll('main .panel').forEach(p=>p.classList.toggle('on',p.id==='p-design'));document.querySelectorAll('.side button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t==='design'))}
+function textBox(pid,title){const p=document.getElementById(pid);if(!p)return null;let d=[...p.children].find(c=>c.tagName==='DETAILS'&&c.dataset.tbt===title);if(!d){d=document.createElement('details');d.className='card';d.dataset.tbt=title;d.style.padding='10px 16px';d.innerHTML="<summary style='cursor:pointer;font-size:16px;font-weight:800;color:var(--green)'>"+title+"</summary><p class='sub'>Chữ hiển thị trong mục này. Sửa rồi bấm Lưu.</p><div class='cbody'></div>";p.appendChild(d)}return d.querySelector('.cbody')}
+function moveTextBlocks(){[...document.querySelectorAll('[data-tx]')].forEach(t=>{const r=t.closest('.trow');if(!r)return;const g=(t.dataset.tx||'').split('#')[0];let box=null;if(g==='guide')box=textBox('p-posts','Chữ trang Hướng dẫn trồng');else if(g==='products')box=textBox('p-products','Chữ phần Cây giống theo khu vực');else{const map={hero:'p-hero',consult:'p-consult',livechat:'p-consult'};box=document.querySelector('#'+(map[g]||'p-homesec')+' .cbody')}if(box)box.appendChild(r)});const cc=document.getElementById('consultTextList');if(cc)cc.remove();const rb=textBox('p-consult','Nội dung sau khi khách chọn miền');if(rb&&!rb.querySelector('[data-reg]')){[['regBac','Miền Bắc'],['regTrung','Miền Trung'],['regNam','Miền Nam']].forEach(([k,l])=>{const w=document.createElement('div');w.className='field';w.innerHTML="<label>"+l+"</label><textarea data-reg='"+k+"' rows='2' placeholder='Để trống sẽ dùng nội dung gốc'></textarea>";const ta=w.querySelector('textarea');ta.value=(cfg.site&&cfg.site[k])||'';ta.oninput=()=>{cfg.site=cfg.site||{};cfg.site[k]=ta.value;touch()};rb.appendChild(w)})}}
+function shapeCtl(){const h=$('#heroMedia');if(!h||document.querySelector('#heroShape'))return;const d=document.createElement('div');d.className='field';d.innerHTML="<label>Khung ảnh bên phải phần giới thiệu</label><select id='heroShape'><option value=''>Hình lá (mặc định)</option><option value='leaf2'>Hình lá nghiêng</option><option value='rect'>Chữ nhật</option><option value='soft'>Bo góc nhẹ</option><option value='round'>Bo góc lớn</option><option value='arch'>Vòm cửa sổ</option><option value='oval'>Hình bầu dục</option></select>";h.parentNode.insertBefore(d,h);const s=d.querySelector('select');s.value=(cfg.media&&cfg.media.hero&&cfg.media.hero.shape)||'';s.onchange=()=>{cfg.media=cfg.media||{};cfg.media.hero=cfg.media.hero||{images:[],auto:true,seconds:4};cfg.media.hero.shape=s.value;touch()}}
+function start(){const saved=read(CFG_KEY)||window.SITE_CONFIG;cfg=clone(saved||defs);cfg.site=Object.assign({},defs.site||{},cfg.site||{});cfg.products=cfg.products||clone(defs.products||[]);cfg.posts=cfg.posts||[];cfg.media=cfg.media||{};cfg.texts=(saved&&saved.texts)||{};cfg.styles=cfg.styles||{};cfg.products.forEach(p=>{if(!Array.isArray(p.images))p.images=p.image?[p.image]:[]});fillSite();fillStyleCards();ensurePanels();textSection();moveTextBlocks();renderProds();renderPosts();renderMedia();shapeCtl();organizePanels();finalLayout();showSize()}
+
+function bind(root,obj,after){root.querySelectorAll('[data-f]').forEach(el=>{const f=el.dataset.f;if(el.type==='checkbox')el.checked=!!obj[f];else el.value=obj[f]??'';const set=()=>{obj[f]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value)||0:el.value;touch()};el.oninput=set;el.onchange=()=>{set();if(after)after(f)}})}
+function imgSlot(obj,key,max){const w=document.createElement('div');w.className='imgslot';const v=obj[key]||'';w.innerHTML=`<img class='thumb' src='${esc(v)}' alt=''><div class='imgmeta'><input type='text' placeholder='img/ten-anh.jpg hoặc https://...' value='${v.startsWith('data:')?'(ảnh đã tải lên)':esc(v)}'><div><label class='btn ghost sm'>Chọn ảnh từ máy<input type='file' accept='image/*' hidden></label></div></div>`;const im=w.querySelector('img'),tx=w.querySelector('input[type=text]'),fi=w.querySelector('input[type=file]');tx.oninput=()=>{im.src=tx.value;obj[key]=tx.value;touch()};fi.onchange=()=>{const f=fi.files[0];if(f)shrink(f,max||1600,d=>{im.src=d;tx.value='(ảnh đã tải lên)';obj[key]=d;touch()})};return w}
+function fillSite(){const s=cfg.site;$$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k]??(el.type==='color'?DEF_COLORS[k]:'');el.oninput=el.onchange=()=>{s[k]=el.type==='checkbox'?el.checked:el.value;touch()}});$$('[data-img]').forEach(el=>{el.innerHTML='';el.appendChild(imgSlot(s,el.dataset.img,el.dataset.img==='logo'?400:1600))})}
+$('#resetColors').onclick=()=>{Object.assign(cfg.site,DEF_COLORS);fillSite();touch()};
+
+function styleCtl(k){return `<div class='sctrl'><select data-sk='${k}' data-sp='font'>${Object.keys(FONTS).map(f=>`<option value='${esc(f)}'>${esc(FONTS[f])}</option>`).join('')}</select><input type='number' min='10' max='96' placeholder='Cỡ px' data-sk='${k}' data-sp='size'><input type='color' title='Màu chữ' data-sk='${k}' data-sp='color'><button type='button' class='btn ghost sm' data-clear='${k}'>Bỏ màu</button><label class='tg'><input type='checkbox' data-sk='${k}' data-sp='bold'><b>B</b></label><label class='tg'><input type='checkbox' data-sk='${k}' data-sp='italic'><i>I</i></label><label class='tg'><input type='checkbox' data-sk='${k}' data-sp='upper'>AA</label></div>`}
+function previewStyle(k,text){const el=document.querySelector(`[data-prev='${k}']`);if(!el)return;el.textContent=text;el.style.cssText=styleCss(cfg.styles[k]||{})+';white-space:pre-line'}
+function refreshPreview(k){const v=(cfg.texts&&cfg.texts[k]!=null)?cfg.texts[k]:(((defs&&defs.texts)||{})[k]||SAMPLE[k]||'');previewStyle(k,String(v).replace(/\*/g,''))}
+function wireStyle(root,k){if(!root)return;cfg.styles[k]=cfg.styles[k]||{};const o=cfg.styles[k];root.querySelectorAll(`[data-sk='${k}']`).forEach(el=>{const p=el.dataset.sp;if(el.type==='checkbox')el.checked=!!o[p];else if(el.type==='color')el.value=/^#[0-9a-f]{6}$/i.test(o.color||'')?o.color:'#000000';else el.value=o[p]??'';const set=()=>{o[p]=el.type==='checkbox'?el.checked:(p==='size'?(+el.value||''):el.value);touch();refreshPreview(k)};el.oninput=set;el.onchange=set});const cb=root.querySelector(`[data-clear='${k}']`);if(cb)cb.onclick=()=>{o.color='';const ci=root.querySelector(`[data-sk='${k}'][data-sp='color']`);if(ci)ci.value='#000000';touch();refreshPreview(k)};refreshPreview(k)}
+function fillStyleCards(){const ps=$('#prodStyle');ps.innerHTML=`<h3>Kiểu chữ tên và giá sản phẩm</h3><p class='sub'>Áp dụng chung cho mọi sản phẩm trên trang chủ.</p><div class='trow'><div class='tlabel'>Tên sản phẩm</div>${styleCtl('productName')}<div class='spreview' data-prev='productName'></div></div><div class='trow'><div class='tlabel'>Giá sản phẩm</div>${styleCtl('price')}<div class='spreview' data-prev='price'></div></div>`;wireStyle(ps,'productName');wireStyle(ps,'price');const bs=$('#postStyle');bs.innerHTML=`<h3>Kiểu chữ tiêu đề bài viết</h3><p class='sub'>Áp dụng chung cho mọi bài viết.</p><div class='trow'><div class='tlabel'>Tiêu đề bài viết</div>${styleCtl('postTitle')}<div class='spreview' data-prev='postTitle'></div></div>`;wireStyle(bs,'postTitle')}
+function textRow(k,def){return `<div class='trow'><textarea rows='2' data-tx='${k}'></textarea>${styleCtl(k)}<div class='spreview' data-prev='${k}'></div><small class='tdef'>Nội dung gốc: ${esc(String(def||'').replace(/\*/g,''))}</small></div>`}
+function textSectionOld(){const L=$('#textList');const tx=(defs&&defs.texts)||{};const keys=Object.keys(tx);if(!keys.length){L.innerHTML=`<div class='empty'>Chưa đọc được nội dung trang chủ. Hãy mở index.html một lần rồi tải lại trang quản trị.</div>`;return}const groups={};keys.forEach(k=>{const g=k.split('#')[0];(groups[g]=groups[g]||[]).push(k)});L.innerHTML=Object.keys(groups).map(g=>{const ks=groups[g];const title=GROUP_NAMES[g]||tx[ks[0]]||g;return `<div class='tgroup'><h4>${esc(String(title).replace(/\*/g,''))}</h4>${ks.map(k=>textRow(k,tx[k])).join('')}</div>`}).join('');keys.forEach(k=>{const ta=L.querySelector(`[data-tx='${k}']`);if(!ta)return;ta.value=(cfg.texts[k]!=null)?cfg.texts[k]:(tx[k]||'');ta.oninput=()=>{cfg.texts[k]=ta.value;touch();refreshPreview(k)};wireStyle(ta.closest('.trow'),k)})}
+
+function galleryEl(p){const wrap=document.createElement('div');const grid=document.createElement('div');grid.className='gal';const draw=()=>{grid.innerHTML=p.images.map((u,i)=>`<div class='gtile${i===0?' main':''}'><img src='${esc(u)}' alt=''><span class='gbadge'>${i===0?'Ảnh chính':'Ảnh '+(i+1)}</span><div class='gtools'>${i>0?`<button type='button' data-go='${i}' title='Đặt làm ảnh chính'>★</button>`:''}<button type='button' data-del='${i}' title='Xóa ảnh'>✕</button></div></div>`).join('')+(p.images.length<MAX_IMG?`<label class='gadd'><span>+</span>Thêm ảnh<input type='file' accept='image/*' multiple hidden></label>`:'')};draw();const sync=()=>{p.image=p.images[0]||'';touch();renderProds()};grid.onclick=e=>{const g=e.target.closest('[data-go]'),d=e.target.closest('[data-del]');if(g){const i=+g.dataset.go;p.images.unshift(p.images.splice(i,1)[0]);sync()}else if(d){if(confirm('Xóa ảnh này khỏi sản phẩm?')){p.images.splice(+d.dataset.del,1);sync()}}};grid.onchange=e=>{if(e.target.type!=='file')return;const fs=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,MAX_IMG-p.images.length);e.target.value='';if(!fs.length)return;let n=0;fs.forEach(f=>shrink(f,800,d=>{p.images.push(d);if(++n===fs.length)sync()}))};const row=document.createElement('div');row.className='urlrow';row.innerHTML=`<input type='text' placeholder='Hoặc dán đường dẫn ảnh: img/ten-anh.jpg hoặc https://...'><button type='button' class='btn ghost sm'>+ Thêm đường dẫn</button>`;const ui=row.querySelector('input');row.querySelector('button').onclick=()=>{const v=ui.value.trim();if(!v)return;if(p.images.length>=MAX_IMG){toast('Mỗi sản phẩm tối đa '+MAX_IMG+' ảnh');return}p.images.push(v);sync()};wrap.append(grid,row);return wrap}
+
+function renderProds(){const L=$('#prodList');L.innerHTML='';if(!cfg.products.length){L.innerHTML=`<div class='empty'>Chưa có sản phẩm nào. Bấm “+ Thêm sản phẩm” để bắt đầu.</div>`;counts();return}cfg.products.forEach((p,i)=>{const row=document.createElement('div');row.className='prow'+(openProd===i?' open':'');const img=p.images[0]||p.image||'';row.innerHTML=`<div class='phead'><img class='pthumb' src='${esc(img)}' alt=''><div class='pmeta'><b>${esc(p.name||'Sản phẩm mới')}</b><small>${money(p.price)} · ${p.images.length} ảnh${p.featured?' · <span class=badge>Nổi bật</span>':''}${p.hidden?' · <span class=badge>Đang ẩn</span>':''}</small></div><div class='pact'><button class='btn ghost sm' data-a='up' title='Đưa lên'>↑</button><button class='btn ghost sm' data-a='down' title='Đưa xuống'>↓</button></div></div><div class='pbody'></div>`;const body=row.querySelector('.pbody');body.innerHTML=`<div class='grid2'><div class='field'><label>Tên cây</label><input type='text' data-f='name'></div><div class='field'><label>Giá (đồng / cây)</label><input type='number' data-f='price' min='0' step='1000'></div></div><div class='field'><label>Mô tả ngắn (Enter để xuống dòng)</label><textarea data-f='desc'></textarea></div><div class='field'><label>Ảnh sản phẩm</label><div class='hint'>Tối đa ${MAX_IMG} ảnh. Khi có nhiều ảnh, khách bấm mũi tên ‹ › trên ảnh để xem ảnh tiếp theo.</div><div class='gslot'></div></div><div class='chk'><label><input type='checkbox' data-f='featured'> Hiện ở mục nổi bật trang chủ</label><label><input type='checkbox' data-f='hidden'> Ẩn khỏi website</label></div><div class='pfoot'><button class='btn red sm' data-a='del'>Xóa sản phẩm</button><button class='btn ghost sm' data-a='close'>Thu gọn</button></div>`;bind(body,p,f=>{if(['name','price','featured','hidden'].includes(f))renderProds()});body.querySelector('.gslot').replaceWith(galleryEl(p));row.querySelector('.phead').onclick=e=>{if(e.target.closest('[data-a]'))return;openProd=openProd===i?null:i;renderProds()};const mv=s=>{const j=i+s;if(j<0||j>=cfg.products.length)return;[cfg.products[i],cfg.products[j]]=[cfg.products[j],cfg.products[i]];openProd=null;touch();renderProds()};row.querySelector('[data-a=up]').onclick=()=>mv(-1);row.querySelector('[data-a=down]').onclick=()=>mv(1);body.querySelector('[data-a=del]').onclick=()=>{if(confirm(`Xóa sản phẩm “${p.name||'này'}”?`)){cfg.products.splice(i,1);openProd=null;touch();renderProds()}};body.querySelector('[data-a=close]').onclick=()=>{openProd=null;renderProds()};L.appendChild(row)});counts()}
+$('#addProd').onclick=()=>{cfg.products.push({id:'sp'+Date.now(),name:'',price:0,image:'',images:[],desc:'',featured:false,hidden:false});openProd=cfg.products.length-1;touch();renderProds();$('#prodList').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})};
+
+function makeEditor(p){
+const wrap=document.createElement('div');wrap.className='rte';
+const ed=document.createElement('div');ed.className='rte-edit';ed.contentEditable='true';ed.innerHTML=toEditorHTML(p.content);
+let rng=null;
+const save=()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.getRangeAt(0).commonAncestorContainer))rng=s.getRangeAt(0).cloneRange()};
+const restore=()=>{ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}};
+const changed=()=>{p.content=ed.innerHTML;touch()};
+const cmd=(c,v)=>{restore();document.execCommand(c,false,v===undefined?null:v);changed();save()};
+const insertHTML=h=>{restore();document.execCommand('insertHTML',false,h);changed();save()};
+ed.addEventListener('keyup',save);ed.addEventListener('mouseup',save);
+ed.addEventListener('input',()=>{changed();save()});
+ed.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.hidden=true;
+fi.onchange=()=>{const f=fi.files[0];fi.value='';if(f)shrink(f,1000,d=>insertHTML(`<img src='${d}' alt=''>`))};
+const btn=(label,title,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=label;b.title=title;b.onmousedown=e=>e.preventDefault();b.onclick=fn;return b};
+const col=document.createElement('input');col.type='color';col.value='#17372c';col.title='Màu chữ';col.onmousedown=save;col.oninput=()=>cmd('foreColor',col.value);
+const sz=document.createElement('select');sz.title='Cỡ chữ';sz.innerHTML=`<option value=''>Cỡ chữ</option><option value='2'>Nhỏ</option><option value='3'>Vừa</option><option value='4'>Lớn</option><option value='5'>Rất lớn</option><option value='6'>Cực lớn</option>`;sz.onmousedown=save;sz.onchange=()=>{if(sz.value)cmd('fontSize',sz.value);sz.value=''};
+const bar=document.createElement('div');bar.className='rte-bar';
+bar.append(
+btn('<b>B</b>','In đậm',()=>cmd('bold')),
+btn('<i>I</i>','In nghiêng',()=>cmd('italic')),
+btn('<u>U</u>','Gạch chân',()=>cmd('underline')),
+btn('<s>S</s>','Gạch ngang',()=>cmd('strikeThrough')),
+btn('H2','Tiêu đề lớn',()=>cmd('formatBlock','H2')),
+btn('H3','Tiêu đề vừa',()=>cmd('formatBlock','H3')),
+btn('¶','Đoạn thường',()=>cmd('formatBlock','P')),
+btn('❝','Trích dẫn',()=>cmd('formatBlock','BLOCKQUOTE')),
+btn('• Danh sách','Danh sách chấm',()=>cmd('insertUnorderedList')),
+btn('1. Danh sách','Danh sách số',()=>cmd('insertOrderedList')),
+btn('⇤','Căn trái',()=>cmd('justifyLeft')),
+btn('≡','Căn giữa',()=>cmd('justifyCenter')),
+btn('⇥','Căn phải',()=>cmd('justifyRight')),
+sz,col,
+btn('🔗 Liên kết','Chèn liên kết',()=>{save();const u=prompt('Nhập liên kết (https://...)');if(u)cmd('createLink',u.trim())}),
+btn('🖼 Ảnh từ máy','Chèn ảnh từ máy (được nén nhẹ)',()=>{save();fi.click()}),
+btn('🖼 Ảnh theo đường dẫn','Chèn ảnh bằng đường dẫn img/... hoặc https://',()=>{save();const u=prompt('Đường dẫn ảnh (img/ten-anh.jpg hoặc https://...)');if(u)insertHTML(`<img src='${esc(u.trim())}' alt=''>`)}),
+btn('▶ Video YouTube','Chèn video YouTube',()=>{save();const u=prompt('Dán liên kết video YouTube');const m=u&&u.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);if(!m){toast('Liên kết YouTube không hợp lệ');return}insertHTML(`<iframe src='https://www.youtube-nocookie.com/embed/${m[1]}' width='560' height='315' frameborder='0' allowfullscreen title='Video'></iframe>`)}),
+btn('—','Đường kẻ ngang',()=>cmd('insertHorizontalRule')),
+btn('↶','Hoàn tác',()=>cmd('undo')),
+btn('↷','Làm lại',()=>cmd('redo')),
+btn('Xóa định dạng','Xóa định dạng đoạn đang chọn',()=>cmd('removeFormat'))
+);
+const hint=document.createElement('div');hint.className='rte-hint';hint.textContent='Mẹo: ảnh tải lên được nén nhẹ. Để trang tải nhanh hơn, hãy đưa ảnh vào thư mục img rồi dùng “Ảnh theo đường dẫn”.';
+wrap.append(bar,ed,fi,hint);return wrap}
+
+function renderPosts(){const L=$('#postList');L.innerHTML='';if(!cfg.posts.length){L.innerHTML=`<div class='empty'>Chưa có bài viết nào. Mục “Bài viết” trên trang chủ sẽ tự ẩn khi chưa có bài.</div>`;counts();return}cfg.posts.forEach((p,i)=>{const row=document.createElement('div');row.className='prow'+(openPost===i?' open':'');row.innerHTML=`<div class='phead'><img class='pthumb' src='${esc(p.image||'')}' alt=''><div class='pmeta'><b>${esc(p.title||'Bài viết mới')}</b><small>${esc(p.date||'Chưa đặt ngày')}${p.hidden?' · <span class=badge>Đang ẩn</span>':''}</small></div><div class='pact'><button class='btn ghost sm' data-a='up' title='Đưa lên'>↑</button><button class='btn ghost sm' data-a='down' title='Đưa xuống'>↓</button></div></div><div class='pbody'></div>`;const body=row.querySelector('.pbody');body.innerHTML=`<div class='grid2'><div class='field'><label>Tiêu đề</label><input type='text' data-f='title'></div><div class='field'><label>Ngày đăng</label><input type='date' data-f='date'></div></div><div class='field'><label>Tóm tắt (hiện ở thẻ bài viết)</label><textarea data-f='summary'></textarea></div><div class='field'><label>Nội dung đầy đủ</label><div class='rte-slot'></div></div><div class='field'><label>Ảnh đại diện</label><div class='pimg'></div></div><div class='chk'><label><input type='checkbox' data-f='hidden'> Ẩn bài này</label><label>Hiện ở: <select data-f='place'><option value='home'>Trang chủ</option><option value='guide'>Trang Hướng dẫn</option><option value='both'>Cả hai trang</option></select></label></div><div class='pfoot'><button class='btn red sm' data-a='del'>Xóa bài viết</button><button class='btn ghost sm' data-a='close'>Thu gọn</button></div>`;bind(body,p,f=>{if(f==='title'||f==='hidden')renderPosts()});body.querySelector('.rte-slot').replaceWith(makeEditor(p));body.querySelector('.pimg').appendChild(imgSlot(p,'image',900));row.querySelector('.phead').onclick=e=>{if(e.target.closest('[data-a]'))return;openPost=openPost===i?null:i;renderPosts()};const mv=s=>{const j=i+s;if(j<0||j>=cfg.posts.length)return;[cfg.posts[i],cfg.posts[j]]=[cfg.posts[j],cfg.posts[i]];openPost=null;touch();renderPosts()};row.querySelector('[data-a=up]').onclick=()=>mv(-1);row.querySelector('[data-a=down]').onclick=()=>mv(1);body.querySelector('[data-a=del]').onclick=()=>{if(confirm('Xóa bài viết này?')){cfg.posts.splice(i,1);openPost=null;touch();renderPosts()}};body.querySelector('[data-a=close]').onclick=()=>{openPost=null;renderPosts()};L.appendChild(row)});counts()}
+$('#addPost').onclick=()=>{cfg.posts.unshift({title:'',date:new Date().toISOString().slice(0,10),summary:'',content:'',image:'',hidden:false});openPost=0;touch();renderPosts()};
+$('#seedGuide').onclick=()=>{const all=[window.GUIDE_SEED].concat(window.GUIDE_MORE||[]).filter(Boolean);if(!all.length){toast('Chưa tải được file bài hướng dẫn');return}let n=0;all.forEach(g=>{if(cfg.posts.some(p=>p.title===g.title))return;cfg.posts.unshift({title:g.title,date:new Date().toISOString().slice(0,10),summary:g.summary,content:g.content,image:'',hidden:false,place:'guide'});n++});if(!n){toast('Các bài hướng dẫn đã có trong quản trị');return}openPost=0;touch();renderPosts();toast('Đã nạp '+n+' bài hướng dẫn. Bấm Lưu rồi xuất site-config.js')};
+
+function renderMedia(){const host=$('#mediaList'),hh=$('#heroMedia');if(!host||!hh)return;host.innerHTML='';hh.innerHTML='';[['hero','Ảnh bên phải phần giới thiệu (trang chủ)'],['home','Ảnh nhà vườn thực tế (trang chủ)'],['section','Ảnh và video thực tế (mục Hình ảnh)']].forEach(([key,title])=>{const m=cfg.media[key]=cfg.media[key]||{images:[],auto:true,seconds:4};m.images=m.images||[];const card=document.createElement('div');card.className='card';card.innerHTML=`<h3>${title}</h3><p class='sub'>Thêm nhiều ảnh để xem dạng slide. Nếu để trống sẽ dùng ảnh mặc định của website.</p><div class='chk'><label><input type='checkbox' data-mauto='${key}'${m.auto?' checked':''}> Tự động chuyển ảnh</label></div><div class='field'><label>Thời gian mỗi ảnh (giây)</label><input type='number' min='2' max='30' data-msec='${key}' value='${m.seconds||4}'></div><div class='mlist'></div><p style='margin-top:10px'><button class='btn ghost sm' data-madd='${key}'>+ Thêm ảnh</button></p>`;const ml=card.querySelector('.mlist');m.images.forEach((it,i)=>{if(typeof it!=='object'||it===null){it={src:String(it||'')};m.images[i]=it}const row=document.createElement('div');row.className='mrow';row.appendChild(imgSlot(it,'src',1600));const rm=document.createElement('button');rm.className='btn ghost sm';rm.textContent='Xóa ảnh này';rm.onclick=()=>{m.images.splice(i,1);touch();renderMedia()};row.appendChild(rm);ml.appendChild(row)});card.querySelector(`[data-mauto='${key}']`).onchange=e=>{m.auto=e.target.checked;touch()};card.querySelector(`[data-msec='${key}']`).oninput=e=>{m.seconds=Math.max(2,Math.min(30,+e.target.value||4));touch()};card.querySelector(`[data-madd='${key}']`).onclick=()=>{m.images.push({src:''});touch();renderMedia()};(key==='hero'?hh:host).appendChild(card)})}
+function save(){cfg.products.forEach(p=>{p.images=(p.images||[]).slice(0,MAX_IMG);p.image=p.images[0]||''});try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));dirty=false;showSize();toast('✓ Đã lưu. Mở lại trang chủ để xem thay đổi.')}catch(e){alert('Không lưu được: bộ nhớ trình duyệt đã đầy. Hãy dùng đường dẫn ảnh (img/...) thay cho ảnh tải lên.')}}
+$('#save').onclick=save;
+/* Xem trước link tên miền */
+try{const dInput=document.querySelector('[data-k=domain]');const dShow=document.getElementById('domainShow');if(dInput&&dShow){const upd=()=>{const v=dInput.value.trim().replace(/^https?:\/\//,'').replace(/\/+$/,'');dShow.value=v&&/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v)?'https://'+v:'';};dInput.addEventListener('input',upd);upd()}}catch(e){}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#exportJs').onclick=()=>{download('site-config.js','// Xuất từ trang quản trị ngày '+new Date().toLocaleString('vi-VN')+'\nwindow.SITE_CONFIG = '+JSON.stringify(cfg,null,2)+';\n','text/javascript');toast('Đã tải site-config.js')};
+$('#exportJson').onclick=()=>download('nhogiong-saoluu-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(cfg,null,2),'application/json');
+$('#importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const c=JSON.parse(r.result);if(!c.site)throw 0;c.texts=c.texts||{};c.styles=c.styles||{};cfg=c;save();location.reload()}catch(_){alert('File sao lưu không hợp lệ.')}};r.readAsText(f)};
+$('#resetAll').onclick=()=>{if(confirm('Xóa mọi thay đổi và quay về nội dung gốc?')){localStorage.removeItem(CFG_KEY);dirty=false;location.reload()}};
+const pcb=document.getElementById('pinChangeBtn');if(pcb)pcb.onclick=pinChangeUI;
+
+$$('.side button[data-t]').forEach(b=>b.onclick=()=>{$$('.side button[data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('main .panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t))});
+/* ===== PANEL ĐÁNH GIÁ SẢN PHẨM ===== */
+function revData(){if(!cfg.reviews){cfg.reviews={}}return cfg.reviews}
+function revStars(n){n=Math.max(0,Math.min(5,Math.round(+n||0)));return '★'.repeat(n)+'☆'.repeat(5-n)}
+function renderReviews(){
+ const L=$('#revList');if(!L)return;L.innerHTML='';
+ const rev=revData();
+ cfg.products.forEach((p,pi)=>{
+  const id=p.id;const r=rev[id]||(rev[id]={rating:4.7,count:0,sold:'',list:[]});
+  const row=document.createElement('div');row.className='prow';
+  const avg=r.list&&r.list.length?(r.list.reduce((s,x)=>s+(+x.star||0),0)/r.list.length).toFixed(1):(r.rating||0);
+  row.innerHTML=`<div class='phead'><img class='pthumb' src='${esc((p.images||[])[0]||p.image||'')}' alt=''><div class='pmeta'><b>${esc(p.name||id)}</b><small>${r.list.length} đánh giá · TB ${avg}★ · Đã bán ${esc(r.sold||'—')}</small></div><div class='pact'><button class='btn ghost sm' data-ra='toggle'>Sửa ▾</button></div></div><div class='pbody'></div>`;
+  const body=row.querySelector('.pbody');
+  body.innerHTML=`<div class='grid2'><div class='field'><label>Số đã bán (hiển thị)</label><input type='text' data-rf='sold' value='${esc(r.sold||'')}' placeholder='VD: 1,2k'></div><div class='field'><label>Điểm trung bình (tự tính từ các đánh giá)</label><input type='text' value='${avg}' disabled></div></div><div style='display:flex;justify-content:space-between;align-items:center;margin:10px 0'><b style='font-size:14px'>Danh sách đánh giá</b><button class='btn sm' data-ra='add'>+ Thêm đánh giá</button></div><div class='rlist'></div>`;
+  const rl=body.querySelector('.rlist');
+  (r.list||[]).forEach((rv,ri)=>{
+   const d=document.createElement('div');d.className='card';d.style.padding='12px';d.style.marginBottom='8px';
+   d.innerHTML=`<div class='grid2'><div class='field'><label>Tên khách</label><input type='text' data-rv='name' value='${esc(rv.name||'')}'></div><div class='field'><label>Số sao</label><select data-rv='star' style='padding:10px;border:1px solid #cdd8cf;border-radius:8px;font:inherit'>${[5,4,3,2,1].map(s=>`<option value='${s}'${(+rv.star===s?' selected':'')}>${s} ★ ${revStars(s)}</option>`).join('')}</select></div></div><div class='grid2'><div class='field'><label>Ngày</label><input type='text' data-rv='date' value='${esc(rv.date||'')}' placeholder='05/12/2025'></div><div class='field'><label>Nhãn (Đã mua...)</label><input type='text' data-rv='buy' value='${esc(rv.buy||'')}' placeholder='Đã mua 2 cây'></div></div><div class='field'><label>Nội dung đánh giá</label><textarea data-rv='text' rows='2'>${esc(rv.text||'')}</textarea></div><div style='text-align:right'><button class='btn red sm' data-ra='del'>Xóa đánh giá</button></div>`;
+   d.querySelectorAll('[data-rv]').forEach(el=>{el.oninput=el.onchange=()=>{rv[el.dataset.rv]=el.dataset.rv==='star'?+el.value:el.value;touch();if(el.dataset.rv==='star')renderReviews()}});
+   d.querySelector('[data-ra=del]').onclick=()=>{if(confirm('Xóa đánh giá này?')){r.list.splice(ri,1);r.count=r.list.length;touch();renderReviews()}};
+   rl.appendChild(d);
+  });
+  body.querySelector('[data-rf=sold]').oninput=e=>{r.sold=e.target.value;touch()};
+  body.querySelector('[data-ra=add]').onclick=()=>{r.list.unshift({name:'',star:5,date:new Date().toLocaleDateString('vi-VN'),buy:'',text:''});r.count=r.list.length;touch();renderReviews()};
+  row.querySelector('[data-ra=toggle]').onclick=()=>{row.classList.toggle('open');const b=row.querySelector('[data-ra=toggle]');b.textContent=row.classList.contains('open')?'Thu gọn ▴':'Sửa ▾'};
+  L.appendChild(row);
+ });
+}
+try{if(typeof start==='function'){const _st=start;window.start=function(){_st();renderReviews()}}else if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',renderReviews)}else{renderReviews()}}catch(e){}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+init();
+</script>
+</body>
+</html>

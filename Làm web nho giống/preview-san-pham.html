@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Preview ảnh sản phẩm - Nho giống Ninh Thuận</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f7f5ee; color: #15372f; padding: 24px; }
+h1 { text-align: center; margin-bottom: 30px; color: #2e7252; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.card { background: #fff; border: 1px solid #dfe7e0; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(21,55,47,.04); }
+.img-wrap { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: #eef3ec; }
+.img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.card:hover .img-wrap img { transform: scale(1.05); }
+.count { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+.info { padding: 12px; }
+.info h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+.info p { font-size: 12px; color: #66756c; margin-bottom: 8px; }
+.price { color: #2e7252; font-weight: 800; font-size: 16px; }
+.thumb-list { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.thumb-list img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+.thumb-list img.active { border-color: #2e7252; }
+.note { text-align: center; margin-top: 30px; color: #66756c; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>🍇 Preview ảnh sản phẩm (8 loại giống nho)</h1>
+<div class="grid" id="grid"></div>
+<p class="note">Tổng 40 ảnh trong thư mục img/products/ — mỗi sản phẩm 5 ảnh. Ảnh đầu tiên là ảnh chính (hiển thị lớn), các ảnh còn lại là hình thu nhỏ ở dưới.</p>
+<script>
+const products = [
+  { id: 'finger152', name: 'Nho Ngón Tay 152', price: '115.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/ngon-tay-152-${i+1}.jpg`) },
+  { id: 'candy126', name: 'Nho Kẹo 126', price: '115.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/keo-126-${i+1}.jpg`) },
+  { id: 'green', name: 'Nho Xanh Ninh Thuận', price: '115.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/xanh-${i+1}.jpg`) },
+  { id: 'red', name: 'Nho Đỏ Ninh Thuận', price: '115.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/do-${i+1}.jpg`) },
+  { id: 'black', name: 'Nho Ngón Tay Đen Không Hạt', price: '130.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/ngon-tay-den-${i+1}.jpg`) },
+  { id: 'peony', name: 'Nho Mẫu Đơn', price: '130.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/mau-don-${i+1}.jpg`) },
+  { id: 'bailey', name: 'Nho Bailey', price: '115.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/bailey-${i+1}.jpg`) },
+  { id: 'apple', name: 'Táo Thái Da Xanh', price: '80.000đ', imgs: Array.from({length:5},(_,i)=>`img/products/tao-thai-${i+1}.jpg`) },
+];
+
+const grid = document.getElementById('grid');
+products.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const thumbs = p.imgs.map((u,i)=>`<img src="${u}" alt="" class="${i===0?'active':''}">`).join('');
+  card.innerHTML = `
+    <div class="img-wrap"><img src="${p.imgs[0]}" alt="${p.name}"><div class="count">${p.imgs.length} ảnh</div></div>
+    <div class="info">
+      <h3>${p.name}</h3>
+      <p class="price">${p.price} / cây</p>
+      <div class="thumb-list">${thumbs}</div>
+    </div>
+  `;
+  // click thumb to swap main image
+  card.querySelectorAll('.thumb-list img').forEach((img, i) => {
+    img.onclick = () => {
+      card.querySelectorAll('.thumb-list img').forEach(x => x.classList.remove('active'));
+      img.classList.add('active');
+      card.querySelector('.img-wrap img').src = p.imgs[i];
+    };
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
