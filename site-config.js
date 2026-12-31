@@ -8,9 +8,9 @@ window.SITE_CONFIG = {
     "bannerHidden": true,
     "heroTitle": "BẮT ĐẦU TRỒNG NHO,THẬT DỄ DÀNG.",
     "heroText": "Cây giống khỏe, hướng dẫn rõ ràng và nhà vườn luôn sẵn sàng đồng hành cùng bạn từ lúc chọn giống đến khi cây bén rễ.",
-    "zalo": "https://zalo.me/",
+    "zalo": "https://zalo.me/0359019441",
     "phone": "0359019441",
-    "facebook": "https://m.me/",
+    "facebook": "",
     "address": "Phước Khánh - Phước Thuận - Ninh Phước - Ninh Thuận",
     "primary": "#1c6d1e",
     "green": "#45926e",
@@ -19,7 +19,8 @@ window.SITE_CONFIG = {
     "pdpMall": true,
     "wmOn": false,
     "gsWeb": "https://script.google.com/macros/s/AKfycbwkTBONMw5Hy3IWTOGoC19qXX4maSUDVqTX7RUI29MRbXg6t32icYsk224_QZ4VXWzp/exec",
-    "orderZalo": "0359019441"
+    "orderZalo": "0359019441",
+    "tawkId": ""
   },
   "products": [
     {
